@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151613">
+    <title>Top 10 iTunes et Audius</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="chart-header">
+        <div>
+          <p class="source-label"><span class="record-icon" aria-hidden="true"></span><span id="source-label">Classement iTunes</span></p>
+          <h1>Top <span>10</span></h1>
+        </div>
+        <div class="chart-actions" id="chart-actions" hidden>
+          <label class="source-picker">
+            Source
+            <select id="provider">
+              <option value="itunes" data-label="Classement iTunes" data-feed="https://itunes.apple.com/WebObjects/MZStoreServices.woa/ws/RSS/topsongs/limit=10/json">iTunes</option>
+              <option value="audius" data-label="Tendances Audius de la semaine" data-feed="https://api.audius.co/v1/tracks/trending?limit=10&amp;time=week">Audius</option>
+            </select>
+          </label>
+          <button id="refresh" type="button">Actualiser</button>
+        </div>
+      </header>
+
+      <p id="status" class="status" role="status"></p>
+      <noscript><p class="status">Activez JavaScript pour charger le classement.</p></noscript>
+      <ol class="gallery" id="songs" aria-label="Chansons classées" role="list"></ol>
+
+      <footer class="page-footer">
+        <a id="feed-link" href="https://itunes.apple.com/WebObjects/MZStoreServices.woa/ws/RSS/topsongs/limit=10/json">Voir le flux JSON · iTunes</a>
+      </footer>
+    </main>
+
+    <template id="song-template">
+      <li class="song">
+        <div class="cover">
+          <span class="cover-placeholder" aria-hidden="true"></span>
+          <img class="artwork" alt="" width="170" height="170" hidden>
+          <span class="rank"></span>
+        </div>
+        <h2 class="song-title"></h2>
+        <p class="artist"></p>
+      </li>
+    </template>
+  </body>
+</html>
