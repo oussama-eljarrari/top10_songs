@@ -1,4 +1,6 @@
 *
 !server.js
+!src/
+!src/**
 !public/
 !public/**
